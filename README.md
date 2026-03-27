@@ -13,6 +13,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### End-to-end tests (Playwright)
+
+```bash
+npm run test:e2e
+```
+
+Runs a production build, serves on port 3001, and smoke-tests the home page, architecture modal, and chat controls.
+
 ## Deploy to Vercel (shareable link)
 
 1. Push this repo to GitHub (see below if you don’t have a remote yet).
