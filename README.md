@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MYOB support assistant (RAG demo)
 
-## Getting Started
+Next.js chat UI that retrieves MYOB help articles with **Algolia** (NeuralSearch-capable index) and grounds answers with **OpenAI**.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm install
+cp .env.example .env.local
+# Edit .env.local with your Algolia app credentials and OpenAI key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel (shareable link)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this repo to GitHub (see below if you don’t have a remote yet).
+2. Go to [vercel.com](https://vercel.com) → **Add New Project** → import the GitHub repo.
+3. Under **Environment Variables**, add the same names as in `.env.example` (production values from Algolia + OpenAI).
+4. Deploy. Vercel will run `npm run build` and give you a URL like `https://<project>.vercel.app`.
 
-## Learn More
+**Security:** For a public URL, protect your OpenAI key (usage limits, rotating keys, or a small server-side proxy)—treat the deployed app as a demo.
 
-To learn more about Next.js, take a look at the following resources:
+## Create a GitHub repo and push (first time)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If the [GitHub CLI](https://cli.github.com/) is installed and you’re logged in (`gh auth login`):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cd /path/to/neuralsearch-content-use-case
+git add -A
+git status   # confirm .env.local is NOT listed
+git commit -m "Initial commit: MYOB RAG demo"
+gh repo create neuralsearch-content-use-case --public --source=. --remote=origin --push
+```
 
-## Deploy on Vercel
+Without `gh`, create an empty repo on GitHub (no README), then:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+git remote add origin https://github.com/<your-username>/neuralsearch-content-use-case.git
+git branch -M main
+git push -u origin main
+```
